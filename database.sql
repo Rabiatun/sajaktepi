@@ -1,0 +1,22 @@
+CREATE DATABASE IF NOT EXISTS sajaktepi CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE sajaktepi;
+
+CREATE TABLE IF NOT EXISTS users (
+    id          INT AUTO_INCREMENT PRIMARY KEY,
+    nama        VARCHAR(100) NOT NULL,
+    username    VARCHAR(50) NOT NULL UNIQUE,
+    email       VARCHAR(150) NOT NULL UNIQUE,
+    password    VARCHAR(255) NOT NULL,
+    bio         TEXT DEFAULT NULL,
+    dibuat_pada TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS sajak (
+    id          INT AUTO_INCREMENT PRIMARY KEY,
+    user_id     INT NOT NULL,
+    judul       VARCHAR(255) NOT NULL,
+    isi         TEXT NOT NULL,
+    dibuat_pada TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
